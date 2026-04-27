@@ -4,10 +4,6 @@ import { supabase } from "../lib/supabase";
 export default function About() {
   const [members, setMembers] = useState([]);
 
-  useEffect(() => {
-    fetchMembers();
-  }, []);
-
   const fetchMembers = async () => {
     const { data } = await supabase
       .from("members")
@@ -15,6 +11,10 @@ export default function About() {
       .order("name");
     setMembers(data || []);
   };
+
+  useEffect(() => {
+    fetchMembers(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -54,7 +54,7 @@ export default function About() {
       <section className="py-4">
         <h2 className="text-xl font-semibold mb-4">Anggota Tim</h2>
         <div className="grid gap-4 md:grid-cols-2">
-          {members.map((member, index) => (
+          {members.map((member) => (
             <div 
               key={member.id} 
               className="flex items-center gap-4 p-4 hover:bg-gray-50 rounded-lg transition-colors"

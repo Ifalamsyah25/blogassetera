@@ -29,7 +29,7 @@ export default function Navbar() {
 
           {/* Navigation Links */}
           <div className="flex items-center gap-1">
-            {navLinks.map(({ path, label, icon }) => (
+            {navLinks.map(({ path, label }) => (
               <Link
                 key={path}
                 to={path}

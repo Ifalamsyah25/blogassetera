@@ -6,10 +6,6 @@ export default function Gallery() {
   const [media, setMedia] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchMedia();
-  }, []);
-
   const fetchMedia = async () => {
     const { data, error } = await supabase
       .from("gallery")
@@ -21,6 +17,10 @@ export default function Gallery() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    fetchMedia(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   return (
     <div className="space-y-6">

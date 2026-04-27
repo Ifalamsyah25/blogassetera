@@ -11,10 +11,6 @@ export default function Home() {
   const [selectedMember, setSelectedMember] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     setLoading(true);
     
@@ -23,8 +19,8 @@ export default function Home() {
       .from("posts")
       .select(`
         *,
-        categories(name),
-        members(name, nim)
+        categories!fk_category(name),
+        members!fk_member(name, nim)
       `)
       .order("created_at", { ascending: false });
 
@@ -45,6 +41,10 @@ export default function Home() {
     setMembers(membersData || []);
     setLoading(false);
   };
+
+  useEffect(() => {
+    fetchData(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   // Filter posts based on selected category/member
   const filteredPosts = posts.filter(post => {

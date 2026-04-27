@@ -8,6 +8,7 @@ export default function CreatePost() {
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("");
   const [member, setMember] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
   
   // Laporan Personal fields
   const [yesterdayTask, setYesterdayTask] = useState("");
@@ -23,10 +24,6 @@ export default function CreatePost() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     const { data: cat } = await supabase.from("categories").select("*");
     const { data: mem } = await supabase.from("members").select("*");
@@ -34,6 +31,10 @@ export default function CreatePost() {
     setCategories(cat || []);
     setMembers(mem || []);
   };
+
+  useEffect(() => {
+    fetchData(); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -85,6 +86,10 @@ ${meetingResult || "-"}
 ## Catatan Tambahan
 ${content}
       `.trim();
+    }
+
+    if (imageUrl) {
+      fullContent += `\n\n![Gambar](${imageUrl})`;
     }
 
     const { error } = await supabase.from("posts").insert([
@@ -161,6 +166,22 @@ ${content}
               </option>
             ))}
           </select>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            URL Gambar (Opsional)
+          </label>
+          <input
+            type="url"
+            className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="https://example.com/image.jpg"
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+          />
+          <p className="mt-1 text-xs text-gray-500">
+            Masukkan URL gambar yang ingin ditampilkan pada detail laporan.
+          </p>
         </div>
 
         {/* Laporan Personal Format */}

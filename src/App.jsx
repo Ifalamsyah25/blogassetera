@@ -4,6 +4,7 @@ import About from "./pages/About";
 import Gallery from "./pages/Gallery";
 import UploadMedia from "./pages/UploadMedia";
 import CreatePost from "./pages/CreatePost";
+import PostDetail from "./pages/PostDetail";
 import Navbar from "./components/Navbar";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/gallery/upload" element={<UploadMedia />} />
           <Route path="/create" element={<CreatePost />} />
+          <Route path="/posts/:id" element={<PostDetail />} />
         </Routes>
       </div>
     </BrowserRouter>
